@@ -1,0 +1,218 @@
+@import './styles/animations.css';
+@import './styles/enhanced-animations.css';
+
+/* SAFFAIR Brand Design Tokens */
+:root,
+[data-theme='light'] {
+  --turquoise: #2cecd4;
+  --rich-black: #000716;
+  --warm-white: #faf8f6;
+  --pollen-amber: #e8a03c;
+  --deep-ocean: #0d2a3a;
+  --teal-dark: #0e6e63;
+  --air-mist: #e8f6f3;
+  --slate: #374151;
+
+  --bg: var(--warm-white);
+  --bg-elevated: #ffffff;
+  --bg-muted: var(--air-mist);
+  --text: var(--rich-black);
+  --text-muted: var(--slate);
+  --text-inverse: var(--warm-white);
+  --border: rgba(13, 42, 58, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-shadow: 0 20px 60px rgba(0, 7, 22, 0.08);
+  --header-bg: rgba(250, 248, 246, 0.8);
+  --hero-gradient: linear-gradient(135deg, #e8f6f3 0%, #faf8f6 50%, #e8f6f3 100%);
+  --glow: rgba(44, 236, 212, 0.35);
+  --progress-bg: rgba(13, 42, 58, 0.1);
+}
+
+[data-theme='dark'] {
+  --bg: var(--rich-black);
+  --bg-elevated: #0d2a3a;
+  --bg-muted: #0a1f2e;
+  --text: var(--warm-white);
+  --text-muted: rgba(250, 248, 246, 0.65);
+  --text-inverse: var(--rich-black);
+  --border: rgba(44, 236, 212, 0.15);
+  --card-bg: rgba(13, 42, 58, 0.75);
+  --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  --header-bg: rgba(0, 7, 22, 0.85);
+  --hero-gradient: linear-gradient(135deg, #000716 0%, #0d2a3a 50%, #0a1f2e 100%);
+  --glow: rgba(44, 236, 212, 0.2);
+  --progress-bg: rgba(44, 236, 212, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.container {
+  width: min(1760px, 96vw);
+  margin-inline: auto;
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal-dark), var(--turquoise), var(--pollen-amber));
+  transform-origin: 0%;
+  z-index: 9999;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal-dark), var(--turquoise));
+  color: var(--rich-black);
+  box-shadow: 0 8px 30px var(--glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px var(--glow);
+}
+
+.btn-ghost {
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  border-color: var(--turquoise);
+  color: var(--turquoise);
+}
+
+.btn-outline {
+  border: 2px solid var(--turquoise);
+  color: var(--turquoise);
+}
+
+.btn-outline:hover {
+  background: var(--turquoise);
+  color: var(--rich-black);
+}
+
+.btn-sm {
+  padding: 0.55rem 1.25rem;
+  font-size: 0.8rem;
+}
+
+.btn-lg {
+  padding: 1rem 2.25rem;
+  font-size: 1rem;
+}
+
+/* Section utilities */
+.section-header {
+  margin-bottom: 3.5rem;
+}
+
+.section-header.center {
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--turquoise);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--turquoise);
+}
+
+.section-desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+.section-header.center .section-desc {
+  margin-inline: auto;
+}
+
+.text-accent {
+  color: var(--turquoise);
+}

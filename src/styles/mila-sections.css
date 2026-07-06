@@ -1,0 +1,556 @@
+/* Mila-scale sections: typography, heights, scroll animations */
+
+.text-reveal-line-wrap {
+  display: inline;
+}
+
+.text-reveal-word {
+  display: inline-block;
+  margin-right: 0.28em;
+  transform-origin: center bottom;
+  perspective: 800px;
+}
+
+/* Shared Mila-scale section sizing */
+.mila-section-xl {
+  min-height: min(100vh, 960px);
+  padding: clamp(6rem, 12vh, 10rem) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mila-section-lg {
+  min-height: min(85vh, 820px);
+  padding: clamp(5rem, 10vh, 8rem) 0;
+}
+
+.section-title-xl,
+.mila-manifesto-headline,
+.mila-smart-title,
+.mila-rooms-title,
+.mila-habits-title,
+.mila-stats-title,
+.mila-pollutants-title,
+.mila-promise-title {
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+/* Brand manifesto */
+.mila-manifesto {
+  min-height: min(100vh, 900px);
+  padding: clamp(6rem, 12vh, 10rem) 0;
+  background: var(--bg-muted);
+  display: flex;
+  align-items: center;
+}
+
+.mila-manifesto-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.mila-manifesto-word {
+  display: block;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+  color: var(--turquoise);
+}
+
+.mila-manifesto-pronounce {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.mila-manifesto-def {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  font-style: italic;
+  color: var(--text);
+}
+
+.mila-manifesto-sub {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--text-muted);
+  margin: 1.5rem 0 2.5rem;
+  line-height: 1.7;
+}
+
+.mila-manifesto-mission {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: 0.75rem;
+}
+
+.mila-manifesto-mission-body {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+/* Smart features */
+.mila-smart {
+  min-height: min(90vh, 860px);
+  padding: clamp(5rem, 10vh, 8rem) 0;
+  background: var(--bg);
+}
+
+.mila-smart-head {
+  max-width: 820px;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.mila-smart-lead {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  max-width: 640px;
+}
+
+.mila-smart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.mila-smart-card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  min-height: 220px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s, border-color 0.35s;
+}
+
+.mila-smart-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(44, 236, 212, 0.12);
+  border-color: var(--turquoise);
+}
+
+.mila-smart-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.25rem;
+  color: var(--turquoise);
+}
+
+.mila-smart-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mila-smart-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.65rem;
+}
+
+.mila-smart-card p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Room scenarios */
+.mila-rooms {
+  padding: clamp(5rem, 10vh, 8rem) 0 0;
+  background: var(--bg-muted);
+}
+
+.mila-rooms-title {
+  margin-bottom: 2rem;
+}
+
+.mila-rooms-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.mila-rooms-tab {
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--card-bg);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mila-rooms-tab.active,
+.mila-rooms-tab:hover {
+  border-color: var(--turquoise);
+  color: var(--text);
+  background: color-mix(in srgb, var(--turquoise) 12%, var(--card-bg));
+  transform: translateY(-2px);
+}
+
+.mila-rooms-stage {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0;
+  min-height: min(75vh, 700px);
+  width: 100%;
+}
+
+.mila-rooms-visual {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 6vw, 5rem);
+  min-height: min(75vh, 700px);
+}
+
+.mila-rooms-visual img {
+  max-height: min(520px, 60vh);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.15));
+}
+
+.mila-rooms-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 8vw, 6rem);
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+}
+
+.mila-rooms-copy h3 {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+
+.mila-rooms-copy p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  max-width: 480px;
+}
+
+/* Habits carousel */
+.mila-habits {
+  min-height: min(90vh, 860px);
+  padding: clamp(5rem, 10vh, 8rem) 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+}
+
+.mila-habits-lead {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin: 1.25rem 0 3rem;
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.mila-habits-stage {
+  position: relative;
+  min-height: 420px;
+}
+
+.mila-habits-slide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.mila-habits-copy h3 {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.mila-habits-sub {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.mila-habits-stat strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--turquoise);
+  line-height: 1;
+}
+
+.mila-habits-stat span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mila-habits-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.mila-habits-visual img {
+  max-height: 340px;
+  object-fit: contain;
+  filter: drop-shadow(0 32px 48px rgba(0, 0, 0, 0.12));
+}
+
+.mila-habits-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+.mila-habits-fact {
+  margin-top: 3rem;
+  padding: 1.5rem 2rem;
+  border-radius: 1rem;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  max-width: 640px;
+}
+
+.mila-fun-fact {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--turquoise);
+  margin-bottom: 0.5rem;
+}
+
+.mila-habits-fact p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* Stats */
+.mila-stats {
+  min-height: min(80vh, 760px);
+  padding: clamp(5rem, 10vh, 8rem) 0;
+  background: var(--deep-ocean);
+  color: var(--warm-white);
+}
+
+.mila-stats-title {
+  color: var(--warm-white);
+  margin-bottom: 1rem;
+}
+
+.mila-stats-lead {
+  font-size: 1.15rem;
+  opacity: 0.75;
+  margin-bottom: 3.5rem;
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.mila-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.mila-stat-card {
+  padding: 2rem 1.5rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.4s, border-color 0.35s;
+}
+
+.mila-stat-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(44, 236, 212, 0.45);
+}
+
+.mila-stat-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--turquoise);
+  margin-bottom: 0.35rem;
+}
+
+.mila-stat-label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.mila-stat-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.mila-stat-bar-fill {
+  height: 100%;
+  width: var(--progress, 0%);
+  background: linear-gradient(90deg, var(--teal-dark), var(--turquoise));
+  border-radius: 999px;
+  animation: bar-grow 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: left;
+}
+
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Pollutants title override */
+.mila-pollutants-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.mila-pollutants .mila-pollutant {
+  min-width: 150px;
+  transition: transform 0.4s, border-color 0.35s;
+}
+
+.mila-pollutants .mila-pollutant:hover {
+  transform: translateY(-8px) scale(1.04);
+  border-color: var(--turquoise);
+}
+
+.mila-pollutants .mila-pollutant strong {
+  font-size: 1.5rem;
+}
+
+/* Promise timeline */
+.mila-promise {
+  min-height: min(90vh, 860px);
+  padding: clamp(5rem, 10vh, 8rem) 0;
+  background: var(--bg-muted);
+}
+
+.mila-promise-lead {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin: 1.25rem 0 3.5rem;
+  max-width: 640px;
+}
+
+.mila-promise-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.mila-promise-card {
+  padding: 1.75rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  min-height: 280px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s;
+}
+
+.mila-promise-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--card-shadow);
+}
+
+.mila-promise-period {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--turquoise);
+  margin-bottom: 0.5rem;
+}
+
+.mila-promise-emoji {
+  font-size: 1.75rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.mila-promise-card h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  margin-bottom: 0.65rem;
+}
+
+.mila-promise-card p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .mila-manifesto-inner,
+  .mila-habits-slide,
+  .mila-rooms-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .mila-smart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mila-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mila-promise-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mila-rooms-copy {
+    border-top: none;
+    border-left: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mila-stats-grid,
+  .mila-promise-track {
+    grid-template-columns: 1fr;
+  }
+
+  .mila-habits-slide {
+    gap: 1.5rem;
+  }
+
+  .mila-habits-visual {
+    min-height: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mila-stat-bar-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

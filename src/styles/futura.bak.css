@@ -1,0 +1,1183 @@
+/* SAFFAIR Futura - Dark premium homepage theme */
+
+.futura-page {
+  --futura-bg: #050a0f;
+  --futura-bg-2: #0a1520;
+  --futura-cyan: #2cecd4;
+  --futura-cyan-bright: #00f2ff;
+  --futura-glow: rgba(44, 236, 212, 0.45);
+  --futura-glass: rgba(10, 25, 40, 0.65);
+  --futura-border: rgba(44, 236, 212, 0.2);
+  --futura-text: #f0faf8;
+  --futura-muted: rgba(240, 250, 248, 0.6);
+  position: relative;
+  background: var(--futura-bg);
+  color: var(--futura-text);
+  min-height: 100vh;
+}
+
+.futura-page .section-inner {
+  width: min(1320px, 94vw);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* Particles */
+.futura-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.futura-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--futura-cyan);
+  opacity: 0.35;
+  animation: futura-float-particle linear infinite;
+  box-shadow: 0 0 8px var(--futura-glow);
+}
+
+.futura-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(44, 236, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 236, 212, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+@keyframes futura-float-particle {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.15; }
+  50% { transform: translateY(-30px) translateX(12px); opacity: 0.5; }
+}
+
+/* Side rail */
+.futura-side-rail {
+  position: fixed;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.futura-side-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.futura-side-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--futura-border);
+  background: transparent;
+  transition: all 0.35s;
+}
+
+.futura-side-dot.active,
+.futura-side-dot:hover {
+  background: var(--futura-cyan);
+  border-color: var(--futura-cyan);
+  box-shadow: 0 0 12px var(--futura-glow);
+  transform: scale(1.2);
+}
+
+.futura-side-aqi {
+  padding: 0.85rem 0.65rem;
+  border-radius: 1rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  min-width: 72px;
+}
+
+.futura-side-aqi-label {
+  display: block;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--futura-muted);
+}
+
+.futura-side-aqi strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  color: var(--futura-cyan);
+  line-height: 1.2;
+}
+
+.futura-side-aqi-status {
+  font-size: 0.65rem;
+  color: #4ade80;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Shared */
+.futura-eyebrow {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--futura-cyan);
+  margin-bottom: 1rem;
+}
+
+.futura-section-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.futura-section-lead {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--futura-muted);
+  max-width: 520px;
+}
+
+.futura-text-glow {
+  color: var(--futura-cyan);
+  text-shadow: 0 0 40px var(--futura-glow);
+}
+
+.futura-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.9rem 1.75rem;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  border: none;
+}
+
+.futura-btn-primary {
+  background: linear-gradient(135deg, var(--futura-cyan), var(--futura-cyan-bright));
+  color: var(--futura-bg);
+  box-shadow: 0 0 30px rgba(44, 236, 212, 0.35);
+}
+
+.futura-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(44, 236, 212, 0.55);
+}
+
+.futura-btn-ghost {
+  background: transparent;
+  color: var(--futura-text);
+  border: 1px solid var(--futura-border);
+}
+
+.futura-btn-ghost:hover {
+  border-color: var(--futura-cyan);
+  box-shadow: 0 0 20px rgba(44, 236, 212, 0.2);
+}
+
+.futura-btn-sm { padding: 0.65rem 1.25rem; font-size: 0.75rem; }
+.futura-btn-lg { padding: 1.1rem 2.25rem; font-size: 0.9rem; }
+
+.futura-glass-card {
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.85rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  backdrop-filter: blur(16px);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.futura-glass-card small {
+  display: block;
+  font-weight: 400;
+  color: var(--futura-muted);
+  font-size: 0.7rem;
+  margin-top: 0.15rem;
+}
+
+.futura-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  margin-right: 0.4rem;
+  animation: futura-pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+@keyframes futura-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* Hero */
+.futura-hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 7rem 0 4rem;
+}
+
+.futura-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.futura-hero-title {
+  font-size: clamp(2.75rem, 6.5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.25rem;
+}
+
+.futura-hero-lead {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--futura-muted);
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+.futura-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.futura-play-icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--futura-border);
+  font-size: 0.65rem;
+}
+
+.futura-hero-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.futura-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+}
+
+.futura-hud-rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.futura-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--futura-border);
+  animation: futura-ring-spin linear infinite;
+}
+
+.futura-ring-1 {
+  width: 320px;
+  height: 320px;
+  animation-duration: 24s;
+  border-style: dashed;
+}
+
+.futura-ring-2 {
+  width: 420px;
+  height: 420px;
+  animation-duration: 32s;
+  animation-direction: reverse;
+  opacity: 0.6;
+}
+
+.futura-ring-3 {
+  width: 520px;
+  height: 520px;
+  animation-duration: 40s;
+  opacity: 0.3;
+  box-shadow: 0 0 60px rgba(44, 236, 212, 0.08);
+}
+
+@keyframes futura-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.futura-hero-product {
+  position: relative;
+  z-index: 2;
+  max-height: min(480px, 55vh);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 40px 80px rgba(44, 236, 212, 0.2));
+  animation: futura-product-float 5s ease-in-out infinite;
+}
+
+@keyframes futura-product-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.futura-hero-badge {
+  position: absolute;
+  right: 5%;
+  top: 20%;
+  z-index: 3;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--futura-cyan);
+  backdrop-filter: blur(12px);
+}
+
+.futura-hud-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.futura-hud-chip {
+  position: absolute;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.65rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  backdrop-filter: blur(10px);
+  font-size: 0.68rem;
+  animation: futura-chip-float 4s ease-in-out infinite;
+}
+
+.futura-hud-chip strong {
+  display: block;
+  color: var(--futura-cyan);
+  font-size: 0.72rem;
+}
+
+.futura-hud-chip span { color: var(--futura-muted); }
+
+.futura-hud-chip:nth-child(1) { top: 8%; right: 0; animation-delay: 0s; }
+.futura-hud-chip:nth-child(2) { bottom: 25%; right: -5%; animation-delay: 0.5s; }
+.futura-hud-chip:nth-child(3) { bottom: 8%; left: 5%; animation-delay: 1s; }
+.futura-hud-chip:nth-child(4) { top: 20%; left: 0; animation-delay: 1.5s; }
+
+@keyframes futura-chip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.futura-hero-slide-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: calc(5vw + 3rem);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  color: var(--futura-muted);
+  letter-spacing: 0.15em;
+}
+
+.futura-slide-sep { margin: 0 0.35rem; opacity: 0.4; }
+
+/* Trust bar */
+.futura-trust-bar {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 0;
+  border-block: 1px solid var(--futura-border);
+  background: rgba(10, 20, 30, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+.futura-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.futura-trust-item {
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.futura-trust-icon {
+  display: block;
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.futura-trust-item strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.35rem;
+  color: var(--futura-cyan);
+}
+
+.futura-trust-item span {
+  font-size: 0.72rem;
+  color: var(--futura-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Categories */
+.futura-categories {
+  position: relative;
+  z-index: 1;
+  padding: clamp(5rem, 10vh, 8rem) 0;
+}
+
+.futura-category-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.futura-category-dial {
+  position: relative;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.futura-dial-ring {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid var(--futura-border);
+  animation: futura-ring-spin 20s linear infinite;
+}
+
+.futura-dial-ring-2 {
+  width: 260px;
+  height: 260px;
+  animation-direction: reverse;
+  animation-duration: 28s;
+  opacity: 0.5;
+}
+
+.futura-category-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.futura-category-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem 1.15rem;
+  border-radius: 1rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  color: var(--futura-text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.35s;
+}
+
+.futura-category-btn.active,
+.futura-category-btn:hover {
+  border-color: var(--futura-cyan);
+  box-shadow: 0 0 30px rgba(44, 236, 212, 0.2);
+  background: rgba(44, 236, 212, 0.08);
+}
+
+.futura-category-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(44, 236, 212, 0.15);
+  border: 1px solid var(--futura-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: var(--futura-cyan);
+  margin-bottom: 0.5rem;
+}
+
+.futura-category-label {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.futura-category-btn small {
+  color: var(--futura-muted);
+  font-size: 0.72rem;
+}
+
+.futura-category-preview {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  backdrop-filter: blur(16px);
+}
+
+.futura-category-preview img {
+  max-height: 280px;
+  object-fit: contain;
+  margin-inline: auto;
+  filter: drop-shadow(0 20px 40px rgba(44, 236, 212, 0.15));
+}
+
+.futura-category-preview h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.futura-category-preview p {
+  color: var(--futura-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.65;
+}
+
+/* Filtration */
+.futura-filtration {
+  position: relative;
+  z-index: 1;
+  padding: clamp(5rem, 10vh, 8rem) 0;
+  background: linear-gradient(180deg, transparent, rgba(44, 236, 212, 0.03), transparent);
+}
+
+.futura-filtration-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.futura-filtration-visual {
+  position: relative;
+}
+
+.futura-filter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.futura-filter-layer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+
+.futura-filter-layer:hover {
+  border-color: var(--futura-cyan);
+  box-shadow: 0 0 24px rgba(44, 236, 212, 0.15);
+}
+
+.futura-filter-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--futura-cyan);
+  min-width: 2rem;
+}
+
+.futura-filter-layer strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.futura-filter-layer p {
+  font-size: 0.82rem;
+  color: var(--futura-muted);
+}
+
+.futura-air-flow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--futura-cyan), transparent);
+  transform-origin: left;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.futura-pollutant-capture {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.futura-pollutant-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--futura-border);
+  font-size: 0.78rem;
+  color: var(--futura-muted);
+}
+
+.futura-pollutant-tag span:first-child {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(44, 236, 212, 0.15);
+  border: 1px solid var(--futura-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--futura-cyan);
+}
+
+/* Featured carousel */
+.futura-featured {
+  position: relative;
+  z-index: 1;
+  padding: clamp(5rem, 10vh, 8rem) 0;
+}
+
+.futura-featured-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.futura-carousel-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--futura-border);
+  background: var(--futura-glass);
+  color: var(--futura-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-left: 0.5rem;
+}
+
+.futura-carousel-nav button:hover {
+  border-color: var(--futura-cyan);
+  box-shadow: 0 0 20px var(--futura-glow);
+}
+
+.futura-carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1rem 0 2rem;
+  scrollbar-width: none;
+}
+
+.futura-carousel-track::-webkit-scrollbar { display: none; }
+
+.futura-product-card {
+  flex: 0 0 min(280px, 80vw);
+  scroll-snap-align: center;
+  border-radius: 1.25rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.4s, border-color 0.35s;
+}
+
+.futura-product-card.focused,
+.futura-product-card:hover {
+  border-color: var(--futura-cyan);
+  box-shadow: 0 0 40px rgba(44, 236, 212, 0.2);
+}
+
+.futura-product-card.bestseller {
+  flex: 0 0 min(320px, 85vw);
+  border-color: rgba(44, 236, 212, 0.45);
+}
+
+.futura-bestseller-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--futura-cyan);
+  color: var(--futura-bg);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.futura-product-img {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.futura-product-img img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.futura-product-body {
+  padding: 1.25rem;
+  position: relative;
+}
+
+.futura-product-cat {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--futura-cyan);
+}
+
+.futura-product-body h3 {
+  font-size: 1.1rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.futura-product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.futura-product-price {
+  font-weight: 700;
+  color: var(--futura-cyan);
+}
+
+.futura-product-rating {
+  color: var(--futura-muted);
+}
+
+.futura-product-add {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--futura-border);
+  background: transparent;
+  color: var(--futura-cyan);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.futura-product-add:hover {
+  background: var(--futura-cyan);
+  color: var(--futura-bg);
+}
+
+/* Ecosystem */
+.futura-ecosystem {
+  position: relative;
+  z-index: 1;
+  padding: clamp(5rem, 10vh, 8rem) 0;
+  background: var(--futura-bg-2);
+}
+
+.futura-ecosystem-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.futura-ecosystem-diagram {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin-inline: auto;
+}
+
+.futura-diagram-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--futura-cyan);
+  z-index: 2;
+  max-width: 100px;
+}
+
+.futura-orbit-core {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  border: 2px solid var(--futura-border);
+  background: radial-gradient(circle, rgba(44, 236, 212, 0.15), transparent);
+  animation: futura-pulse 3s ease-in-out infinite;
+}
+
+.futura-orbit-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--futura-muted);
+}
+
+.futura-orbit-node span:first-child { font-size: 1.25rem; }
+
+.futura-orbit-1 { top: 0; left: 50%; transform: translateX(-50%); }
+.futura-orbit-2 { top: 22%; right: 0; }
+.futura-orbit-3 { bottom: 22%; right: 0; }
+.futura-orbit-4 { bottom: 0; left: 50%; transform: translateX(-50%); }
+.futura-orbit-5 { bottom: 22%; left: 0; }
+
+.futura-aqi-dashboard {
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  backdrop-filter: blur(16px);
+}
+
+.futura-aqi-dashboard h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--futura-muted);
+  margin-bottom: 1rem;
+}
+
+.futura-aqi-gauge {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.futura-gauge-svg {
+  width: 100%;
+  display: block;
+}
+
+.futura-aqi-value {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.futura-aqi-value strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  color: var(--futura-cyan);
+  line-height: 1;
+}
+
+.futura-aqi-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.futura-aqi-good { color: #4ade80; }
+
+.futura-aqi-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.futura-aqi-metric {
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.75rem;
+}
+
+.futura-aqi-metric span { color: var(--futura-muted); display: block; }
+.futura-aqi-metric strong { color: var(--futura-text); }
+.futura-aqi-metric small { font-weight: 400; color: var(--futura-muted); }
+
+/* Tech specs */
+.futura-tech-specs {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 0;
+  border-block: 1px solid var(--futura-border);
+}
+
+.futura-tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.futura-tech-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--futura-muted);
+  transition: color 0.3s;
+}
+
+.futura-tech-item:hover { color: var(--futura-cyan); }
+
+.futura-tech-icon {
+  color: var(--futura-cyan);
+  font-size: 0.65rem;
+}
+
+/* Certifications */
+.futura-certs {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 0;
+}
+
+.futura-certs-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.futura-cert-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(240, 250, 248, 0.35);
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.futura-cert-badge:hover {
+  color: var(--futura-cyan);
+  text-shadow: 0 0 20px var(--futura-glow);
+}
+
+/* Testimonial */
+.futura-testimonial {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 0;
+}
+
+.futura-testimonial-card {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+  background: var(--futura-glass);
+  border: 1px solid var(--futura-border);
+  text-align: center;
+  backdrop-filter: blur(16px);
+}
+
+.futura-testimonial-stars {
+  color: var(--futura-cyan);
+  margin-bottom: 1rem;
+  letter-spacing: 3px;
+}
+
+.futura-testimonial-card blockquote {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  font-style: italic;
+  color: var(--futura-muted);
+  margin-bottom: 1.5rem;
+}
+
+.futura-testimonial-card footer strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.futura-testimonial-card footer span {
+  font-size: 0.85rem;
+  color: var(--futura-muted);
+}
+
+/* CTA */
+.futura-cta {
+  position: relative;
+  z-index: 1;
+  padding: clamp(6rem, 12vh, 10rem) 0;
+  overflow: hidden;
+}
+
+.futura-cta-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(44, 236, 212, 0.12), transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 100, 120, 0.2), transparent 50%);
+  pointer-events: none;
+}
+
+.futura-cta-inner {
+  position: relative;
+  text-align: center;
+}
+
+.futura-cta-copy p {
+  color: var(--futura-muted);
+  margin: 1rem 0 2rem;
+  font-size: 1.1rem;
+}
+
+.futura-cta-perks {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.futura-perk {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--futura-muted);
+}
+
+.futura-perk span { font-size: 1.25rem; }
+
+/* Futura header overrides */
+.futura-page .site-header .header-inner {
+  background: rgba(5, 10, 15, 0.75);
+  border-color: var(--futura-border);
+  backdrop-filter: blur(20px);
+}
+
+.futura-page .nav-link { color: var(--futura-muted); }
+.futura-page .nav-link:hover { color: var(--futura-cyan); }
+
+.futura-page .site-footer {
+  background: var(--futura-bg);
+  border-top: 1px solid var(--futura-border);
+  color: var(--futura-text);
+}
+
+.futura-page .footer-desc,
+.futura-page .footer-col a,
+.futura-page .footer-contact { color: var(--futura-muted); }
+
+.futura-page .scroll-progress {
+  background: linear-gradient(90deg, var(--teal-dark), var(--futura-cyan));
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .futura-hero-inner,
+  .futura-filtration-inner,
+  .futura-ecosystem-inner,
+  .futura-category-stage,
+  .futura-category-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .futura-trust-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .futura-side-rail { display: none; }
+
+  .futura-hero-slide-indicator { left: 1rem; }
+}
+
+@media (max-width: 640px) {
+  .futura-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .futura-category-list {
+    grid-template-columns: 1fr;
+  }
+
+  .futura-hud-chip { display: none; }
+
+  .futura-ring-3 { width: 360px; height: 360px; }
+  .futura-ring-2 { width: 300px; height: 300px; }
+  .futura-ring-1 { width: 240px; height: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .futura-ring,
+  .futura-hero-product,
+  .futura-particle,
+  .futura-hud-chip,
+  .futura-orbit-node {
+    animation: none !important;
+  }
+}
