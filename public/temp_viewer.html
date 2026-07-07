@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temp Renders Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      padding: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #222;
+      border: 1px solid #333;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #000;
+    }
+    .label {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      word-break: break-all;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Reference Image Renders</h1>
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const images = [
+      "File_000(1).png", "File_000(2).png", "File_000.png",
+      "File_001(1).png", "File_001.png",
+      "File_002(1).png", "File_002.png",
+      "File_003(1).png", "File_003.png",
+      "File_004(1).png", "File_004.png",
+      "File_005(1).png", "File_005.png",
+      "File_006.png",
+      "File_007(1).png", "File_007.png",
+      "File_008(1).png", "File_008.png",
+      "IMG_8328.JPG", "IMG_8329.JPG", "IMG_9096.JPG", "IMG_9098.JPG",
+      "IMG_9099.JPG", "IMG_9100.JPG", "IMG_9102.JPG", "IMG_9104.JPG",
+      "IMG_9105.JPG", "IMG_9106.JPG", "IMG_9107.JPG", "IMG_9109.JPG",
+      "IMG_9110.JPG", "IMG_9113.JPG", "IMG_9121.JPG", "IMG_9240.JPG",
+      "IMG_9241.PNG", "IMG_9246.JPG", "IMG_9247.JPG", "IMG_9248.JPG",
+      "IMG_9249.JPG", "IMG_9252.JPG", "IMG_9253.JPG", "IMG_9254.JPG",
+      "IMG_9255.JPG", "IMG_9256.JPG", "IMG_9257.JPG", "IMG_9258.JPG",
+      "IMG_9259.JPG", "IMG_9261.PNG"
+    ];
+
+    const grid = document.getElementById('grid');
+    images.forEach(img => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const image = document.createElement('img');
+      image.src = '/assets/temp_renders/' + img;
+      const label = document.createElement('div');
+      label.className = 'label';
+      label.textContent = img;
+      card.appendChild(image);
+      card.appendChild(label);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

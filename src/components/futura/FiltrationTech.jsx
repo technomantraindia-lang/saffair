@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Reveal } from '../ui/Reveal'
+import filterVideo from '../../assets/video/make_the_incerse_the_quality_o.mp4'
 
 const techItems = [
   {
@@ -61,11 +62,22 @@ const techItems = [
 
 export default function FiltrationTech() {
   return (
-    <section className="futura-filtration-section" id="filtration">
-      <div className="section-inner futura-filtration-inner">
-        <div className="filtration-layout">
+    <section className="futura-filtration-section" id="filtration" style={{ position: 'relative', overflow: 'hidden' }}>
+      
+      {/* Background Video */}
+      <video
+        src={filterVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="filtration-bg-video"
+      />
+
+      <div className="section-inner futura-filtration-inner" style={{ position: 'relative', zIndex: 1 }}>
+        <div className="filtration-layout" style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
           {/* Left Column - Copy and CTA */}
-          <div className="filtration-left-col">
+          <div className="filtration-left-col" style={{ flex: '0 0 35%' }}>
             <Reveal>
               <span className="filtration-eyebrow">BEYOND FILTRATION</span>
               <h2 className="filtration-title">Intelligent Technology. Healthier Living.</h2>
@@ -81,55 +93,6 @@ export default function FiltrationTech() {
             </Reveal>
           </div>
 
-          {/* Center Column - 3D Render Graphic */}
-          <div className="filtration-center-col">
-            <motion.div
-              className="filter-graphic-wrapper"
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              animate={{ y: [0, -15, 0] }}
-              customAnimationDuration={4}
-            >
-              <img
-                src="/assets/filtration-layers.png"
-                alt="Three-stage filter technology stack showing airflow filtration"
-                loading="lazy"
-                className="filter-layers-img product-image-float"
-              />
-            </motion.div>
-          </div>
-
-          {/* Right Column - Features List */}
-          <div className="filtration-right-col">
-            <div className="tech-features-list">
-              {techItems.map((item, i) => (
-                <motion.div
-                  key={item.id}
-                  className="tech-feature-item glass-card-premium interactive-hover"
-                  initial={{ opacity: 0, x: 20, filter: 'blur(10px)' }}
-                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.5 }}
-                  whileHover={{ x: 8, scale: 1.02 }}
-                >
-                  <motion.span 
-                    className="tech-icon neon-text" 
-                    aria-hidden="true"
-                    animate={{ rotate: [0, 5, -5, 0] }}
-                    transition={{ duration: 4, repeat: Infinity }}
-                  >
-                    {item.icon}
-                  </motion.span>
-                  <div className="tech-info">
-                    <h3 className="tech-title">{item.title}</h3>
-                    <p className="tech-desc">{item.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>

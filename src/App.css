@@ -582,8 +582,8 @@
 /* ─── Awards ─── */
 .awards-section {
   padding: 6rem 0;
-  background: var(--deep-ocean);
-  color: var(--warm-white);
+  background: var(--bg-elevated);
+  color: var(--text);
   overflow: hidden;
 }
 
@@ -612,7 +612,7 @@
   font-size: 1rem;
   font-weight: 600;
   white-space: nowrap;
-  color: rgba(250, 248, 246, 0.7);
+  color: var(--text-muted);
   padding: 0.5rem 1.5rem;
   border: 1px solid rgba(44, 236, 212, 0.3);
   border-radius: 999px;
@@ -693,8 +693,8 @@
 /* ─── Footer ─── */
 .site-footer {
   position: relative;
-  background: var(--deep-ocean);
-  color: var(--warm-white);
+  background: var(--bg-elevated);
+  color: var(--text);
   padding-top: 4rem;
 }
 
@@ -733,7 +733,7 @@
 
 .footer-desc {
   font-size: 0.9rem;
-  color: rgba(250, 248, 246, 0.65);
+  color: var(--text-muted);
   line-height: 1.7;
 }
 
@@ -755,7 +755,7 @@
 .footer-col a,
 .footer-col li {
   font-size: 0.9rem;
-  color: rgba(250, 248, 246, 0.7);
+  color: var(--text-muted);
   transition: color 0.2s;
 }
 

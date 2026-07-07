@@ -17,11 +17,17 @@ export default function SparkleField({ className = '' }) {
           style={{
             top: s.top,
             left: s.left,
-            fontSize: s.size,
+            width: s.size,
+            height: s.size,
+            display: 'inline-block',
             animationDelay: s.delay,
           }}
         >
-          &#10022;
+          <img 
+            src="/assets/logo/SVG/V2.0.svg" 
+            alt="Saffair Symbol" 
+            style={{ width: '100%', height: '100%', objectFit: 'contain', opacity: 0.7 }} 
+          />
         </span>
       ))}
     </div>
