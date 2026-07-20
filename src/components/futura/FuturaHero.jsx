@@ -37,7 +37,12 @@ export default function FuturaHero() {
 
   return (
     <section className="futura-hero" id="home" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-      {/* Background Video */}
+      <img
+        className="futura-hero-image-bg"
+        src="/assets/home/hero-lifestyle.jpg"
+        alt=""
+        aria-hidden="true"
+      />
       <video
         className="futura-hero-video-bg"
         autoPlay
@@ -98,7 +103,7 @@ export default function FuturaHero() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Explore Products
+              Shop Now
               <motion.span 
                 aria-hidden="true"
                 animate={isHovered ? { x: [0, 4, 0] } : { x: 0 }}

@@ -20,8 +20,8 @@ export const products = [
     power: '5W',
     highlight: 'USB Powered',
     color: '#0E6E63',
-    image: '/assets/products/drive-pure-33.jpg',
-    imageAlt: '/assets/products/drive-pure-33-alt.jpg',
+    image: '/assets/products/drive-pure-33.png',
+    imageAlt: '/assets/products/drive-pure-33-alt.png',
   },
   {
     id: 'drive-pure-33s',
@@ -33,8 +33,8 @@ export const products = [
     power: '5W',
     highlight: 'Solar + Auto Start',
     color: '#2cecd4',
-    image: '/assets/products/drive-pure-33s.jpg',
-    imageAlt: '/assets/products/drive-pure-33s-alt.jpg',
+    image: '/assets/products/drive-pure-33s.png',
+    imageAlt: '/assets/products/drive-pure-33s-alt.png',
   },
   {
     id: 'mist-160',
@@ -72,8 +72,8 @@ export const products = [
     power: '40W',
     highlight: 'PM2.5 Sensor',
     color: '#0D2A3A',
-    image: '/assets/products/pure-430-v1.jpg',
-    imageAlt: '/assets/products/pure-430-v1-alt.jpg',
+    image: '/assets/products/pure-430-v1.png',
+    imageAlt: '/assets/products/pure-430-v1-alt.png',
   },
   {
     id: 'pure-430-v2',

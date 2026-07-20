@@ -12,7 +12,7 @@ const categoryItems = [
     id: 'car-purifiers',
     title: 'Car Purifiers',
     sub: 'Clean Air, Every Mile',
-    image: '/assets/products/drive-pure-33s.jpg',
+    image: '/assets/products/drive-pure-33s.png',
   },
   {
     id: 'humidifiers',

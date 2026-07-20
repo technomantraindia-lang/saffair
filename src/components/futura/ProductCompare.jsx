@@ -31,7 +31,7 @@ const saffairProducts = [
     style: 'Ultra-portable',
     formFactor: 'Pocket-sized Disc',
     performance: 'Smart Travel Shield',
-    image: '/assets/products/drive-pure-33.jpg'
+    image: '/assets/products/drive-pure-33.png'
   }
 ]
 

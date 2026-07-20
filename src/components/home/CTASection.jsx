@@ -27,7 +27,7 @@ export default function CTASection() {
             <a href="#products" className="btn btn-primary btn-lg">
               Explore Products
             </a>
-            <a href="#contact" className="btn btn-outline btn-lg">
+            <a href="/contact" className="btn btn-outline btn-lg">
               Contact Us
             </a>
           </div>

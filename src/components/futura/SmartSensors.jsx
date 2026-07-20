@@ -162,7 +162,7 @@ const productsData = [
   {
     id: 'drive-pure',
     name: 'Drive Pure 33',
-    image: '/assets/products/drive-pure-33.jpg',
+    image: '/assets/products/drive-pure-33.png',
     titleLine1: 'Portable Shield.',
     titleLine2: 'Pure Commutes.',
     desc: 'Intelligent compact sensor tracks vehicle cabin air pollution, auto-boosting fan speed to clear exhaust gas.',

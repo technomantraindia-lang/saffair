@@ -1,89 +1,58 @@
-import { motion } from 'framer-motion'
-import { Reveal } from '../ui/Reveal'
-import filterVideo from '../../assets/video/make_the_incerse_the_quality_o.mp4'
-
-const techItems = [
-  {
-    id: 1,
-    title: 'Pre-Filter',
-    desc: 'Captures large particles',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path strokeLinecap="round" d="M3 5h18M3 10h18M3 15h18M3 20h18" />
-        <path strokeLinecap="round" d="M6 3v18M12 3v18M18 3v18" />
-      </svg>
-    )
-  },
-  {
-    id: 2,
-    title: 'True HEPA Filter',
-    desc: 'Removes 99.97% of fine particles',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4 18V6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2z" />
-        <path strokeLinecap="round" d="M8 8h8M8 12h8M8 16h6" />
-      </svg>
-    )
-  },
-  {
-    id: 3,
-    title: 'Activated Carbon',
-    desc: 'Eliminates odours & harmful gases',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l1.7 3.4 3.7.6-2.7 2.6.6 3.7-3.3-1.7-3.3 1.7.6-3.7-2.7-2.6 3.7-.6L12 3z" />
-        <circle cx="12" cy="12" r="9" />
-      </svg>
-    )
-  },
-  {
-    id: 4,
-    title: 'Air Ionizer',
-    desc: 'Refreshes and revitalizes air',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-      </svg>
-    )
-  },
-  {
-    id: 5,
-    title: 'Smart Air Sensor',
-    desc: 'Monitors & auto-adjusts in real-time',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="3" />
-        <path strokeLinecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-      </svg>
-    )
-  }
-]
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Reveal, CountUp, Stagger, StaggerItem } from '../ui/Reveal'
+import { filterLayers, pollutants, aqiData } from '../../data/futuraContent'
+import { getProduct } from '../../data/content'
 
 export default function FiltrationTech() {
-  return (
-    <section className="futura-filtration-section" id="filtration" style={{ position: 'relative', overflow: 'hidden' }}>
-      
-      {/* Background Video */}
-      <video
-        src={filterVideo}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="filtration-bg-video"
-      />
+  const [active, setActive] = useState(0)
+  const product = getProduct('pure-430-v1')
+  const layer = filterLayers[active]
 
-      <div className="section-inner futura-filtration-inner" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="filtration-layout" style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
-          {/* Left Column - Copy and CTA */}
-          <div className="filtration-left-col" style={{ flex: '0 0 35%' }}>
+  return (
+    <section className="futura-filtration-section" id="filtration">
+      <div className="filtration-bg-orbs" aria-hidden="true">
+        <span className="filtration-orb filtration-orb-1" />
+        <span className="filtration-orb filtration-orb-2" />
+        <span className="filtration-grid-lines" />
+      </div>
+
+      <div className="section-inner futura-filtration-inner">
+        <div className="filtration-layout">
+          <div className="filtration-left-col">
             <Reveal>
-              <span className="filtration-eyebrow">BEYOND FILTRATION</span>
-              <h2 className="filtration-title">Intelligent Technology. Healthier Living.</h2>
+              <span className="filtration-eyebrow">Beyond Filtration</span>
+              <h2 className="filtration-title">
+                Intelligent Technology.
+                <br />
+                <span className="futura-text-glow">Healthier Living.</span>
+              </h2>
               <p className="filtration-desc">
-                Our advanced multi-layer filtration removes pollutants, allergens, and harmful particles while smart sensors automatically adapt to your air quality.
+                Our advanced multi-layer filtration removes pollutants, allergens, and
+                harmful particles while smart sensors automatically adapt to your air quality.
               </p>
+
+              <div className="filtration-mini-stats">
+                <div className="filtration-mini-stat">
+                  <strong>
+                    <CountUp value={99.97} suffix="%" decimals={2} />
+                  </strong>
+                  <span>Capture Rate</span>
+                </div>
+                <div className="filtration-mini-stat">
+                  <strong>
+                    <CountUp value={0.3} suffix="um" decimals={1} />
+                  </strong>
+                  <span>Particle Size</span>
+                </div>
+                <div className="filtration-mini-stat">
+                  <strong>
+                    <CountUp value={aqiData.value} />
+                  </strong>
+                  <span>Live AQI</span>
+                </div>
+              </div>
+
               <a href="#insights" className="filtration-cta-btn">
                 <span>Discover Our Technology</span>
                 <span className="cta-arrow-circle" aria-hidden="true">
@@ -93,6 +62,87 @@ export default function FiltrationTech() {
             </Reveal>
           </div>
 
+          <div className="filtration-right-col">
+            <div className="filtration-stage">
+              <div className="filtration-hud" aria-hidden="true">
+                <span className="filtration-ring filtration-ring-a" />
+                <span className="filtration-ring filtration-ring-b" />
+                <span className="filtration-ring filtration-ring-c" />
+              </div>
+
+              {product && (
+                <motion.img
+                  src={product.image}
+                  alt={product.name}
+                  className="filtration-product"
+                  animate={{ y: [0, -12, 0] }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                />
+              )}
+
+              <motion.div
+                className="filtration-badge"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                H13 HEPA
+              </motion.div>
+
+              <div className="filtration-aqi-chip">
+                <span>LIVE AQI</span>
+                <strong>
+                  <CountUp value={aqiData.value} />
+                </strong>
+                <em>{aqiData.status}</em>
+              </div>
+            </div>
+
+            <div className="filtration-layers">
+              {filterLayers.map((item, i) => (
+                <button
+                  key={item.step}
+                  type="button"
+                  className={`filtration-layer-btn ${i === active ? 'active' : ''}`}
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                >
+                  <span className="filtration-layer-num">{item.step}</span>
+                  <span className="filtration-layer-text">
+                    <strong>{item.title}</strong>
+                    <small>{item.desc}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={layer.step}
+                className="filtration-layer-detail"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35 }}
+              >
+                <span>Active Stage</span>
+                <h3>
+                  Phase {layer.step}: {layer.title}
+                </h3>
+                <p>{layer.desc}</p>
+              </motion.div>
+            </AnimatePresence>
+
+            <Stagger className="filtration-pollutant-row" stagger={0.08}>
+              {pollutants.map((p) => (
+                <StaggerItem key={p.id}>
+                  <span className="filtration-pollutant-chip">
+                    <i>{p.emoji}</i>
+                    {p.label}
+                  </span>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
         </div>
       </div>
     </section>

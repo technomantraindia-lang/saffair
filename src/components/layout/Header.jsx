@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../../hooks/useTheme'
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Products', href: '#products' },
-  { label: 'Technology', href: '#filtration' },
-  { label: 'Insights', href: '#insights' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/#products' },
+  { label: 'Technology', href: '/#filtration' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Contact Us', href: '/contact' },
 ]
 
 export default function Header() {
@@ -24,7 +24,7 @@ export default function Header() {
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="header-inner">
-        <a href="#" className="logo-link" aria-label="SAFFAIR Home">
+        <a href="/" className="logo-link" aria-label="SAFFAIR Home">
           <img
             src="/assets/logo/JPG PNG/V2.0.png"
             alt="SAFFAIR"
@@ -60,7 +60,7 @@ export default function Header() {
             </AnimatePresence>
           </button>
 
-          <a href="#products" className="btn btn-primary btn-sm">
+          <a href="/#products" className="btn btn-primary btn-sm">
             Shop Now
           </a>
 

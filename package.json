@@ -16,6 +16,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
@@ -23,6 +24,7 @@
     "node-unrar-js": "^2.0.2",
     "oxlint": "^1.71.0",
     "pdf-parse": "^2.4.5",
+    "sharp": "^0.35.3",
     "vite": "^8.1.1"
   }
 }

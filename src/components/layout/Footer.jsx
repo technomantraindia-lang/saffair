@@ -29,7 +29,7 @@ export default function Footer() {
         <Reveal delay={0.15} className="footer-col">
           <h4>Company</h4>
           <ul>
-            <li><a href="#about">About SAFFAIR</a></li>
+            <li><a href="/about">About SAFFAIR</a></li>
             <li><a href="#technology">Technology</a></li>
             <li><a href="#performance">Performance</a></li>
             <li><a href={brand.website}>saffair.in</a></li>

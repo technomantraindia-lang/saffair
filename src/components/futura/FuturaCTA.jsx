@@ -1,116 +1,103 @@
 import { motion } from 'framer-motion'
-import { Reveal } from '../ui/Reveal'
+import { Reveal, TextReveal } from '../ui/Reveal'
+
+const PERKS = [
+  {
+    id: 'ship',
+    title: 'Free Shipping',
+    body: 'Pan-India delivery on every order',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 7h11v10H3V7zM14 10h4l3 3v4h-7V10z" />
+        <circle cx="7.5" cy="18.5" r="1.5" />
+        <circle cx="17.5" cy="18.5" r="1.5" />
+      </svg>
+    ),
+  },
+  {
+    id: 'warranty',
+    title: '2 Year Warranty',
+    body: 'Full coverage on manufacturing defects',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4" />
+      </svg>
+    ),
+  },
+  {
+    id: 'support',
+    title: '24/7 Support',
+    body: 'Expert help whenever you need it',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3a7 7 0 00-7 7v2a3 3 0 003 3h1v-6H7a5 5 0 0110 0h-2v6h1a3 3 0 003-3v-2a7 7 0 00-7-7z" />
+        <path strokeLinecap="round" d="M12 21v-2" />
+      </svg>
+    ),
+  },
+]
 
 export default function FuturaCTA() {
   return (
     <section className="futura-cta" id="contact">
-      <motion.div 
-        className="futura-cta-glow" 
-        aria-hidden="true"
-        animate={{
-          opacity: [0.3, 0.7, 0.3],
-          scale: [1, 1.1, 1]
-        }}
-        transition={{ duration: 4, repeat: Infinity }}
-      />
+      <div className="futura-cta-atmosphere" aria-hidden="true">
+        <span className="futura-cta-orb futura-cta-orb-a" />
+        <span className="futura-cta-orb futura-cta-orb-b" />
+        <span className="futura-cta-ring futura-cta-ring-a" />
+        <span className="futura-cta-ring futura-cta-ring-b" />
+        <span className="futura-cta-grid" />
+      </div>
+
       <div className="section-inner futura-cta-inner">
         <Reveal className="futura-cta-copy">
-          <motion.h2 
-            className="futura-section-title gradient-text"
-            animate={{ 
-              backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-            }}
-            transition={{ duration: 3, repeat: Infinity }}
-          >
-            Breathe Pure.
-            <br />
-            <motion.span 
-              className="futura-text-glow neon-text"
-              animate={{ textShadow: ['0 0 10px rgba(44, 236, 212, 0.3)', '0 0 40px rgba(44, 236, 212, 0.8)', '0 0 10px rgba(44, 236, 212, 0.3)'] }}
-              transition={{ duration: 2, repeat: Infinity }}
+          <span className="futura-cta-eyebrow">Join the Clean Air Movement</span>
+          <TextReveal
+            text={'Breathe Pure.\nStay Ahead.'}
+            className="futura-cta-title"
+            as="h2"
+          />
+          <p className="futura-cta-lead">
+            Every Breath Counts. Make it pure with SAFFAIR - intelligent purification
+            engineered for Indian homes, offices, and every space you breathe in.
+          </p>
+
+          <div className="futura-cta-actions">
+            <motion.a
+              href="#products"
+              className="futura-cta-primary"
+              whileHover={{ scale: 1.04, y: -3 }}
+              whileTap={{ scale: 0.97 }}
             >
-              Stay Ahead.
-            </motion.span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          >
-            Every Breath Counts. Make it pure with SAFFAIR.
-          </motion.p>
-          <motion.a 
-            href="#products" 
-            className="futura-btn futura-btn-primary futura-btn-lg btn-pulse-glow interactive-hover"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            whileHover={{ scale: 1.08, y: -4 }}
-            whileTap={{ scale: 0.95 }}
-            animate={{
-              boxShadow: ['0 0 20px rgba(44, 236, 212, 0.3)', '0 0 40px rgba(44, 236, 212, 0.6)', '0 0 20px rgba(44, 236, 212, 0.3)']
-            }}
-            customAnimationDuration={2}
-          >
-            Start Your Clean Air Journey
-          </motion.a>
+              Start Your Clean Air Journey
+              <span className="futura-cta-primary-arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </motion.a>
+            <motion.a
+              href="#filtration"
+              className="futura-cta-secondary"
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Explore Technology
+            </motion.a>
+          </div>
         </Reveal>
 
-        <Reveal className="futura-cta-perks" delay={0.15}>
-          <motion.div 
-            className="futura-perk glass-card-premium interactive-hover"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            whileHover={{ y: -6, scale: 1.03 }}
-          >
-            <motion.span 
-              className="neon-text"
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              🚚
-            </motion.span>
-            Free Shipping
-          </motion.div>
-          <motion.div 
-            className="futura-perk glass-card-premium interactive-hover"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            whileHover={{ y: -6, scale: 1.03 }}
-          >
-            <motion.span 
-              className="neon-text"
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 2, repeat: Infinity, delay: 0.2 }}
-            >
-              ⭐
-            </motion.span>
-            2 Year Warranty
-          </motion.div>
-          <motion.div 
-            className="futura-perk glass-card-premium interactive-hover"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            whileHover={{ y: -6, scale: 1.03 }}
-          >
-            <motion.span 
-              className="neon-text"
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 2, repeat: Infinity, delay: 0.4 }}
-            >
-              💬
-            </motion.span>
-            24/7 Support
-          </motion.div>
-        </Reveal>
+        <div className="futura-cta-perks">
+          {PERKS.map((perk, i) => (
+            <Reveal key={perk.id} delay={0.1 + i * 0.1} direction="scale">
+              <article className="futura-cta-perk">
+                <div className="futura-cta-perk-icon">{perk.icon}</div>
+                <div>
+                  <h3>{perk.title}</h3>
+                  <p>{perk.body}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

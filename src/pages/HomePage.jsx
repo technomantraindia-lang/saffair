@@ -14,8 +14,6 @@ import ColorSelector from '../components/futura/ColorSelector'
 import AirEcosystem from '../components/futura/AirEcosystem'
 import SmartSensors from '../components/futura/SmartSensors'
 import FilterTimeline from '../components/futura/FilterTimeline'
-import TechSpecsRow from '../components/futura/TechSpecsRow'
-import CertificationsBar from '../components/futura/CertificationsBar'
 import FuturaTestimonial from '../components/futura/FuturaTestimonial'
 import SocialStoriesSlider from '../components/futura/SocialStoriesSlider'
 import FuturaCTA from '../components/futura/FuturaCTA'
@@ -40,8 +38,6 @@ export default function HomePage() {
         <AirEcosystem />
         <SmartSensors />
         <FilterTimeline />
-        <TechSpecsRow />
-        <CertificationsBar />
         <SocialStoriesSlider />
         <FuturaTestimonial />
         <FuturaCTA />

@@ -1,0 +1,20 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="saffairGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#saffairGlow)" stroke="#08D9C6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="45" cy="51" r="23"/>
+    <circle cx="45" cy="51" r="13"/>
+    <circle cx="45" cy="51" r="4"/>
+    <path d="M56 40L74 22"/>
+    <path d="M65 23H75V33"/>
+    <path d="M57 39H67"/>
+    <path d="M57 39V29"/>
+  </g>
+</svg>
