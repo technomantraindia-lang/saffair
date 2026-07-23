@@ -20,8 +20,8 @@ export const products = [
     power: '5W',
     highlight: 'USB Powered',
     color: '#0E6E63',
-    image: '/assets/products/drive-pure-33.png',
-    imageAlt: '/assets/products/drive-pure-33-alt.png',
+    image: '/assets/products/drive-pure-33-product.png',
+    imageAlt: '/assets/products/drive-pure-33-product.png',
   },
   {
     id: 'drive-pure-33s',
@@ -85,7 +85,7 @@ export const products = [
     power: '40W',
     highlight: 'Wall & Floor Mount',
     color: '#0E6E63',
-    image: '/assets/products/pure-430-v2.jpg',
+    image: '/assets/products/pure-430-v2-sensor.png',
     imageAlt: '/assets/products/pure-430-v2-alt.jpg',
   },
   {
@@ -119,39 +119,35 @@ export const products = [
 export const heroSlides = [
   {
     id: 1,
-    productId: 'pure-430-v1',
-    badge: 'Flagship Series',
-    title: 'Every Breath\nCounts',
+    label: 'Brand Introduction',
+    eyebrow: 'Pure Air. Limitless Life.',
+    title: 'Breathe Pure. Live Better.',
     subtitle:
-      'India\'s complete air brand — powerful purification engineered for homes, offices, and every space you breathe in.',
+      'Advanced air purification solutions designed for your car, home, and everyday spaces.',
     cta: 'Explore Products',
+    ctaHref: '#products',
   },
   {
     id: 2,
-    productId: 'drive-pure-33s',
-    badge: 'Drive Pure Series',
-    title: 'Clean Air for\nEvery Journey',
+    label: 'Problem & Solution',
+    eyebrow: 'The Air Around You',
+    title: 'The Air You Breathe Matters.',
     subtitle:
-      'Solar-charged compact purifier that auto-starts with your ignition. Step into fresh air every single time.',
-    cta: 'Shop Drive Pure',
+      'Pollution, allergens, odors, and harmful particles surround us every day. Saffair helps create cleaner, healthier environments wherever you are.',
+    cta: 'Why Saffair?',
+    ctaHref: '/about',
   },
   {
     id: 3,
-    productId: 'vent-pure-800',
-    badge: 'Vent Pure Series',
-    title: 'Polluted Air?\nNot In Here.',
+    label: 'Product Focus',
+    eyebrow: 'Designed to Perform',
+    title: 'Smart Air Purification. Elegant Design.',
     subtitle:
-      'Ceiling-mounted HEPA+ purification for commercial spaces — invisible protection, visible results.',
-    cta: 'Discover Vent Pure',
-  },
-  {
-    id: 4,
-    productId: 'mist-160',
-    badge: 'Mist Series',
-    title: 'Cool Mist.\nCalmer Air.',
-    subtitle:
-      'Restore moisture, diffuse calming scents, and breathe easier through dry seasons and long nights.',
-    cta: 'Shop Mist 160',
+      'Engineered with advanced filtration technology, premium craftsmanship, and effortless usability.',
+    cta: 'Shop Now',
+    ctaHref: '#products',
+    secondaryCta: 'Contact Us',
+    secondaryCtaHref: '/contact',
   },
 ]
 

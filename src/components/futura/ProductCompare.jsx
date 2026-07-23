@@ -11,7 +11,7 @@ const saffairProducts = [
     style: 'Sleek, futuristic',
     formFactor: 'Slim & Space Saving',
     performance: 'Best in Class 🌟',
-    image: '/assets/products/pure-430-v2.jpg'
+    image: '/assets/products/pure-430-v2-sensor.png'
   },
   {
     id: 'pure-100',

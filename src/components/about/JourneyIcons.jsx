@@ -65,8 +65,8 @@ export function JourneyIcon({ name, title }) {
     <svg
       className="about-journey-svg"
       viewBox="0 0 96 96"
-      width="64"
-      height="64"
+      width="96"
+      height="96"
       aria-hidden={title ? undefined : true}
       role={title ? 'img' : undefined}
       focusable="false"
@@ -76,21 +76,20 @@ export function JourneyIcon({ name, title }) {
       <defs>
         <filter
           id={filterId}
-          x="-40%"
-          y="-40%"
-          width="180%"
-          height="180%"
+          x="-35%"
+          y="-35%"
+          width="170%"
+          height="170%"
           colorInterpolationFilters="sRGB"
         >
-          <feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="blur" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
       </defs>
-      {/* Scale down so stroke + glow never touch the edges */}
-      <g transform="translate(48 48) scale(0.72) translate(-48 -48)" filter={`url(#${filterId})`}>
+      <g transform="translate(48 48) scale(0.92) translate(-48 -48)" filter={`url(#${filterId})`}>
         {content}
       </g>
     </svg>

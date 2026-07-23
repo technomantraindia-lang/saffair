@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <Reveal className="footer-brand">
           <img
-            src="/assets/logo/JPG PNG/V2.1.png"
+            src="/assets/logo/JPG PNG/saffair-mark.png"
             alt="SAFFAIR"
             className="footer-logo"
           />
@@ -19,10 +19,10 @@ export default function Footer() {
         <Reveal delay={0.1} className="footer-col">
           <h4>Products</h4>
           <ul>
-            <li><a href="#products">Drive Pure</a></li>
-            <li><a href="#products">Pure Series</a></li>
-            <li><a href="#products">Vent Pure</a></li>
-            <li><a href="#products">Mist Humidifier</a></li>
+            <li><a href="/products">Drive Pure</a></li>
+            <li><a href="/products">Pure Series</a></li>
+            <li><a href="/products">Vent Pure</a></li>
+            <li><a href="/products">Mist Humidifier</a></li>
           </ul>
         </Reveal>
 

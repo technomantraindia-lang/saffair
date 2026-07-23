@@ -1,12 +1,14 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Reveal } from '../ui/Reveal'
+
+const Product3DViewer = lazy(() => import('../product/Product3DViewer'))
 
 const productsData = [
   {
     id: 'pure-430',
     name: 'Pure 430 V2',
-    image: '/assets/products/pure-430-v2.jpg',
+    image: '/assets/products/pure-430-v2-sensor.png',
     titleLine1: 'Smarter Sensors.',
     titleLine2: 'Cleaner Decisions.',
     desc: 'Advanced multi-sensor AI continuously analyzes your environment and adjusts purification for perfect air, always.',
@@ -162,7 +164,8 @@ const productsData = [
   {
     id: 'drive-pure',
     name: 'Drive Pure 33',
-    image: '/assets/products/drive-pure-33.png',
+    image: '/assets/products/drive-pure-33-lifestyle.png',
+    model3d: '/assets/models/drive-pure-33.json',
     titleLine1: 'Portable Shield.',
     titleLine2: 'Pure Commutes.',
     desc: 'Intelligent compact sensor tracks vehicle cabin air pollution, auto-boosting fan speed to clear exhaust gas.',
@@ -327,21 +330,38 @@ export default function SmartSensors() {
               <div className="radar-ring ring-4"></div>
               <div className="radar-ring ring-sweep"></div>
 
-              {/* Central Purifier image changes dynamically */}
+              {/* Central product: 3D model when available, else image */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentProduct.id}
-                  className="center-purifier-wrapper"
+                  className={`center-purifier-wrapper${currentProduct.model3d ? ' center-purifier-wrapper--3d' : ''}`}
                   initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
                   animate={{ opacity: 1, scale: 1, rotate: 0 }}
                   exit={{ opacity: 0, scale: 0.8, rotate: 5 }}
                   transition={{ duration: 0.5 }}
                 >
-                  <img
-                    src={currentProduct.image}
-                    alt={currentProduct.name}
-                    className="sensor-product-img"
-                  />
+                  {currentProduct.model3d ? (
+                    <Suspense
+                      fallback={
+                        <div className="sensor-3d-loading">
+                          <span className="product3d-spinner" />
+                          <p>Loading 3D…</p>
+                        </div>
+                      }
+                    >
+                      <Product3DViewer
+                        modelUrl={currentProduct.model3d}
+                        className="sensor-product-3d"
+                        autoRotate
+                      />
+                    </Suspense>
+                  ) : (
+                    <img
+                      src={currentProduct.image}
+                      alt={currentProduct.name}
+                      className="sensor-product-img"
+                    />
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>

@@ -219,6 +219,58 @@ export function AboutIcon({ name, className = '' }) {
         <path strokeLinecap="round" d="M4 10.5L12 4l8 6.5V20H4V10.5z" />
       </svg>
     ),
+    floorplan: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className}>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
+        <path strokeLinecap="round" d="M3.5 12h17M12 12v8.5M12 3.5v4.5" />
+      </svg>
+    ),
+    lungs: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className}>
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M12 8v4M12 12c-1.2 0-2.2-.4-3-1.2C7.8 9.5 6.2 9 4.8 9.6 3.5 10.2 3 11.6 3.4 13c.7 2.5 2.4 4.6 4.6 5.6 1 .5 2.1-.2 2.1-1.3V12"
+        />
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M12 12c1.2 0 2.2-.4 3-1.2C16.2 9.5 17.8 9 19.2 9.6c1.3.6 1.8 2 1.4 3.4-.7 2.5-2.4 4.6-4.6 5.6-1 .5-2.1-.2-2.1-1.3V12"
+        />
+      </svg>
+    ),
+    carFront: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className}>
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M5 15.5l1.2-4.2A2.5 2.5 0 018.6 9.5h6.8a2.5 2.5 0 012.4 1.8l1.2 4.2"
+        />
+        <path strokeLinecap="round" d="M4 15.5h16v2.2a1.8 1.8 0 01-1.8 1.8H5.8A1.8 1.8 0 014 17.7v-2.2z" />
+        <circle cx="7.5" cy="17.2" r="1" />
+        <circle cx="16.5" cy="17.2" r="1" />
+        <path strokeLinecap="round" d="M8.5 12h7" />
+      </svg>
+    ),
+    cube: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+        <path strokeLinecap="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+      </svg>
+    ),
+    targetControl: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className}>
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="4.5" />
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+    diamond: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 8-7 10L5 11l7-8z" />
+        <path strokeLinecap="round" d="M9.5 11.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5" />
+      </svg>
+    ),
     check: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M5 12l5 5L20 7" />

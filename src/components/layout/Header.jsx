@@ -4,7 +4,7 @@ import { useTheme } from '../../hooks/useTheme'
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Products', href: '/#products' },
+  { label: 'Products', href: '/products' },
   { label: 'Technology', href: '/#filtration' },
   { label: 'About Us', href: '/about' },
   { label: 'Contact Us', href: '/contact' },
@@ -26,7 +26,7 @@ export default function Header() {
       <div className="header-inner">
         <a href="/" className="logo-link" aria-label="SAFFAIR Home">
           <img
-            src="/assets/logo/JPG PNG/V2.0.png"
+            src="/assets/logo/JPG PNG/saffair-mark.png"
             alt="SAFFAIR"
             className="logo-img"
           />
@@ -60,7 +60,7 @@ export default function Header() {
             </AnimatePresence>
           </button>
 
-          <a href="/#products" className="btn btn-primary btn-sm">
+          <a href="/products" className="btn btn-primary btn-sm">
             Shop Now
           </a>
 

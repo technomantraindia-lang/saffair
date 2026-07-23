@@ -24,8 +24,8 @@ export default function SparkleField({ className = '' }) {
           }}
         >
           <img 
-            src="/assets/logo/SVG/V2.0.svg" 
-            alt="Saffair Symbol" 
+            src="/assets/logo/JPG PNG/saffair-mark.png" 
+            alt="" 
             style={{ width: '100%', height: '100%', objectFit: 'contain', opacity: 0.7 }} 
           />
         </span>
